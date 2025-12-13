@@ -162,8 +162,8 @@ const Checkout: React.FC<CheckoutProps> = ({ onBack }) => {
           </div>
         </section>
 
-        {/* SECTION C: TESTIMONIAL HEADLINE */}
-        <section className="px-6">
+        {/* SECTION C: TESTIMONIAL HEADLINE & VIDEO */}
+        <section className="px-6 pb-12">
           <div className="flex flex-col items-center text-center gap-4">
             <div className="bg-slate-100 p-3 rounded-full text-slate-400">
               <Quote size={24} className="fill-current" />
@@ -172,6 +172,26 @@ const Checkout: React.FC<CheckoutProps> = ({ onBack }) => {
             <h3 className="text-lg font-bold text-slate-800 max-w-xs mx-auto leading-snug">
               Kata Mereka yang Sudah Dibantu Digital Assistant
             </h3>
+          </div>
+
+          {/* EDGE-TO-EDGE VIDEO CONTAINER */}
+          {/* -mx-6 pulls container to edges of parent padding. w-auto allows it to stretch. */}
+          <div className="w-auto -mx-6 md:mx-0 md:w-full mt-8 mb-8">
+            <div className="relative aspect-video shadow-2xl bg-black overflow-hidden border-y-4 md:border-4 border-white md:rounded-2xl">
+              <iframe 
+                className="w-full h-full object-cover" 
+                src="https://www.youtube.com/embed/FqqumqYv5KE?autoplay=1&mute=1&loop=1&playlist=FqqumqYv5KE&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1" 
+                title="Testimonial Video" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerPolicy="strict-origin-when-cross-origin" 
+                allowFullScreen
+              >
+              </iframe>
+              <div className="absolute inset-0 pointer-events-none md:rounded-2xl ring-1 ring-inset ring-black/10"></div>
+            </div>
+            <p className="text-center text-xs text-slate-500 mt-3 italic px-6">
+              "Lihat bagaimana Digital Assistant mengubah cara kerja mereka."
+            </p>
           </div>
         </section>
       </main>
