@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Check, Quote, ShieldCheck } from 'lucide-react';
 
 interface CheckoutProps {
@@ -6,11 +6,35 @@ interface CheckoutProps {
 }
 
 const Checkout: React.FC<CheckoutProps> = ({ onBack }) => {
+  // --- KONFIGURASI GAMBAR PRODUK ---
+  // Menggunakan Image Source dari Pinterest (i.pinimg.com)
+  // Server Pinterest lebih stabil dan jarang diblokir oleh provider seluler di Indonesia.
+  const productImages = [
+    "https://i.pinimg.com/736x/7c/1c/ce/7c1ccee909b964eca77ee2e008d2813c.jpg",
+    "https://i.pinimg.com/736x/23/9a/70/239a70c7802f854a41c79ac1bd2875df.jpg",
+    "https://i.pinimg.com/736x/c3/17/c5/c317c5c356d329c7b49707fd5c437dde.jpg",
+    "https://i.pinimg.com/736x/c2/7a/93/c27a931b20f7ea69086e8847b03513d4.jpg",
+    "https://i.pinimg.com/736x/b0/a5/46/b0a54609bf82dc96a283e76704545829.jpg",
+    "https://i.pinimg.com/736x/0c/d5/bd/0cd5bdeb3a336e8c96f815298cd2b29d.jpg",
+    "https://i.pinimg.com/736x/fb/6d/04/fb6d04ea0058c6a2839a52f74a8aea0c.jpg",
+    "https://i.pinimg.com/736x/e5/ba/7b/e5ba7bc60b2fe70ac8db6579e2b813c2.jpg"
+  ];
+
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Auto-slide setiap 4 detik
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % productImages.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [productImages.length]);
+
   return (
-    <div className="w-full max-w-[480px] mx-auto min-h-screen bg-slate-50 text-slate-800 font-sans shadow-2xl relative overflow-hidden">
+    <div className="w-full max-w-2xl mx-auto min-h-screen bg-slate-50 text-slate-800 font-sans shadow-2xl relative overflow-hidden">
       {/* Header - Fixed but scoped to this container width */}
-      <div className="fixed top-0 w-full max-w-[480px] z-50 bg-white border-b border-slate-200 shadow-sm">
-        <div className="px-6 py-4 flex items-center">
+      <div className="fixed top-0 w-full max-w-2xl z-50 bg-white border-b border-slate-200 shadow-sm">
+        <div className="px-6 py-4 flex items-center justify-between">
           <div className="flex flex-col">
              <span className="font-bold text-slate-900 tracking-tight leading-none">Checkout</span>
              <span className="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5"><ShieldCheck size={10} /> Secure Transaction</span>
@@ -18,7 +42,8 @@ const Checkout: React.FC<CheckoutProps> = ({ onBack }) => {
         </div>
       </div>
 
-      <main className="pt-20 pb-20">
+      {/* Reduced pb-20 to pb-8 to eliminate empty space at bottom */}
+      <main className="pt-20 pb-8">
         {/* SECTION A: HERO + PROBLEM */}
         <section className="px-6 py-6 text-center bg-white border-b border-slate-100 mb-6">
           <h1 className="text-2xl font-extrabold text-slate-900 mb-3 leading-tight">
@@ -40,21 +65,26 @@ const Checkout: React.FC<CheckoutProps> = ({ onBack }) => {
                 Apa yang akan Anda dapatkan?
               </h2>
 
-              <ul className="space-y-3 mb-6">
+              <ul className="space-y-4 mb-6">
                 {[
                   { name: "System & Dashboard CRM", price: "150.000" },
-                  { name: "System Manajemen Project", price: "120.000" },
-                  { name: "System Manajemen Keuangan", price: "150.000" },
+                  { name: "System & Dashboard Manajemen Project", price: "120.000" },
+                  { name: "System & Dashboard Manajemen Keuangan", price: "150.000" },
                 ].map((item, idx) => (
-                  <li key={idx} className="flex items-end justify-between text-sm group">
-                    <div className="flex items-center gap-2 text-slate-700 w-full">
-                      <div className="text-excel-600 shrink-0">
+                  <li key={idx} className="flex items-start justify-between gap-4">
+                    <div className="flex items-start gap-3 flex-1 text-left">
+                      <div className="text-excel-600 shrink-0 mt-0.5">
                         <Check size={16} strokeWidth={4} />
                       </div>
-                      <span className="font-bold text-slate-800 text-xs sm:text-sm leading-tight whitespace-nowrap">{item.name}</span>
-                      <div className="flex-1 border-b-2 border-dotted border-slate-300 mx-1 mb-1 relative top-0.5 min-w-[20px]"></div>
-                      <span className="text-slate-400 text-[10px] sm:text-xs italic whitespace-nowrap shrink-0">(Senilai Rp {item.price})</span>
+                      {/* Allow text to wrap naturally using flex-1 and removed whitespace-nowrap */}
+                      <span className="font-bold text-slate-800 text-xs sm:text-sm leading-tight">
+                        {item.name}
+                      </span>
                     </div>
+                    {/* Ensure price stays on one line and anchors right */}
+                    <span className="text-slate-400 text-[10px] sm:text-xs italic whitespace-nowrap shrink-0 mt-0.5">
+                      (Senilai Rp {item.price})
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -74,22 +104,66 @@ const Checkout: React.FC<CheckoutProps> = ({ onBack }) => {
                 </div>
               </div>
 
-              {/* Mockup Placeholder */}
-              <div className="w-full aspect-[16/9] bg-slate-800 rounded-lg flex flex-col items-center justify-center text-slate-500 border border-slate-700 shadow-inner relative overflow-hidden group">
-                <div className="absolute inset-0 bg-gradient-to-tr from-slate-800 to-slate-700 opacity-50"></div>
-                <div className="relative z-10 text-center p-4">
-                   <div className="w-12 h-12 border-2 border-dashed border-slate-600 rounded mb-2 mx-auto flex items-center justify-center group-hover:border-excel-500 transition-colors">
-                      <span className="text-[10px] font-mono group-hover:text-excel-400 transition-colors">IMG</span>
-                   </div>
-                   <span className="text-xs font-mono uppercase tracking-widest text-slate-400 block group-hover:text-slate-300 transition-colors">[Dashboard Mockup]</span>
-                </div>
+              {/* PRODUCT CAROUSEL SECTION */}
+              <div className="w-full mb-2 group">
+                 <div className="relative w-full aspect-video bg-slate-50 rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                    {/* Images Container */}
+                    <div 
+                      className="flex transition-transform duration-500 ease-out h-full"
+                      style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+                    >
+                      {productImages.map((src, index) => (
+                        <div key={index} className="w-full h-full flex-shrink-0 relative bg-slate-50">
+                          <img 
+                            src={src} 
+                            alt={`Preview ${index + 1}`} 
+                            // Menggunakan object-contain agar gambar full fit
+                            className="w-full h-full object-contain"
+                            loading="lazy"
+                            onError={(e) => {
+                              // Fallback if image fails
+                              (e.target as HTMLImageElement).src = "https://via.placeholder.com/600x400?text=Image+Error";
+                            }}
+                          />
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Left Label */}
+                    <div className="absolute bottom-3 left-3 bg-slate-900/60 text-white text-[10px] px-2 py-1 rounded-full backdrop-blur-sm pointer-events-none z-10">
+                      &larr; Swipe
+                    </div>
+
+                    {/* Right Label */}
+                    <div className="absolute bottom-3 right-3 bg-slate-900/60 text-white text-[10px] px-2 py-1 rounded-full backdrop-blur-sm pointer-events-none z-10">
+                       Swipe &rarr;
+                    </div>
+
+                    {/* Dots Indicators */}
+                    <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10 pointer-events-none">
+                      {productImages.map((_, index) => (
+                        <button
+                          key={index}
+                          // Enable pointer events for buttons
+                          className={`h-1.5 rounded-full transition-all duration-300 pointer-events-auto ${
+                            currentSlide === index ? 'bg-slate-800 w-6 shadow-sm' : 'bg-slate-300 w-1.5 hover:bg-slate-400'
+                          }`}
+                          onClick={() => setCurrentSlide(index)}
+                          aria-label={`Go to slide ${index + 1}`}
+                        />
+                      ))}
+                    </div>
+                 </div>
+                 <p className="text-center text-[10px] text-slate-400 mt-2 italic flex items-center justify-center gap-1">
+                   <ShieldCheck size={10} /> Tampilan Aplikasi
+                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* SECTION C: TESTIMONIAL HEADER */}
-        <section className="px-6 mb-8">
+        {/* SECTION C: TESTIMONIAL HEADLINE */}
+        <section className="px-6">
           <div className="flex flex-col items-center text-center gap-4">
             <div className="bg-slate-100 p-3 rounded-full text-slate-400">
               <Quote size={24} className="fill-current" />
